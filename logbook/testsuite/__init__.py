@@ -1440,19 +1440,15 @@ class HelperTestCase(unittest.TestCase):
 
 
 def suite():
+    loader = unittest.TestLoader()
     suite = LogbookTestSuite()
-    suite.addTest(unittest.makeSuite(BasicAPITestCase))
-    suite.addTest(unittest.makeSuite(HandlerTestCase))
-    suite.addTest(unittest.makeSuite(AttributeTestCase))
-    suite.addTest(unittest.makeSuite(FlagsTestCase))
-    suite.addTest(unittest.makeSuite(LoggerGroupTestCase))
-    suite.addTest(unittest.makeSuite(DefaultConfigurationTestCase))
-    suite.addTest(unittest.makeSuite(LoggingCompatTestCase))
-    suite.addTest(unittest.makeSuite(WarningsCompatTestCase))
-    suite.addTest(unittest.makeSuite(MoreTestCase))
-    suite.addTest(unittest.makeSuite(QueuesTestCase))
-    suite.addTest(unittest.makeSuite(TicketingTestCase))
-    suite.addTest(unittest.makeSuite(HelperTestCase))
+    suite.addTests(loader.loadTestsFromName(__name__))
+    try:
+        suite.addTests(loader.loadTestsFromName
+                       ('logbook.testsuite.test_contextmanager'))
+    except SyntaxError:
+        # Python 2.4 does not support the 'with' statement
+        pass
     return suite
 
 
