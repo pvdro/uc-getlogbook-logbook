@@ -1,4 +1,13 @@
 # -*- coding: utf-8 -*-
+"""
+    logbook.testsuite.test_contextmanager
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+    The logbook testsuite.
+
+    :copyright: (c) 2010 by Armin Ronacher, Georg Brandl.
+    :license: BSD, see LICENSE for more details.
+"""
 from __future__ import division, with_statement
 
 import os
@@ -17,9 +26,8 @@ from cStringIO import StringIO
 
 import logbook
 
+
 test_file = __file__.rstrip('co')
-
-
 LETTERS = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'
 
 
